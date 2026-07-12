@@ -1,0 +1,203 @@
+:root {
+  --personal: #2f7ef0;
+  --possessive: #2fa84f;
+  --object: #f0a02f;
+  --wildcard-extra: #d4af37;
+  --wildcard-lose: #d9382a;
+  --bg: #f4f6fb;
+  --panel-bg: #ffffff;
+  --text: #1f2430;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+header h1 { margin: 0; font-size: 2rem; }
+.subtitle { color: #666; margin: 0.3rem 0 0; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.rules-panel, .examples-panel { grid-column: span 1; }
+.rules-panel ol { padding-left: 1.2rem; margin: 0.5rem 0; }
+.rules-panel li { margin-bottom: 0.4rem; }
+.rules-panel em, .examples-panel em { color: #666; }
+
+.wildcard-note {
+  margin-top: 0.75rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: #fff8e1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.examples-panel ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+.examples-panel li { margin-bottom: 0.6rem; }
+
+.scoreboard {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.players { display: flex; gap: 1rem; }
+
+.player {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: #eef1f8;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.player.active {
+  background: #dbe6ff;
+  box-shadow: 0 0 0 2px var(--personal) inset;
+}
+
+.player-name { margin-right: 0.5rem; }
+.score { color: var(--personal); font-size: 1.1rem; }
+
+.status {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-height: 1.5rem;
+  text-align: center;
+  flex: 1;
+}
+
+.status.match { color: var(--possessive); }
+.status.mismatch { color: var(--wildcard-lose); }
+.status.wildcard { color: var(--wildcard-extra); }
+.status.win { color: var(--personal); }
+
+#restart-btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--personal);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+#restart-btn:hover { background: #1e63c9; }
+#restart-btn:active { transform: scale(0.96); }
+
+.game-board {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  perspective: 1000px;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+}
+
+.card.matched { cursor: default; opacity: 0.55; }
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #4a5cf0, #7c3aed);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  color: #fff;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-back .type-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.card-back.type-personal { background: var(--personal); }
+.card-back.type-possessive { background: var(--possessive); }
+.card-back.type-object { background: var(--object); }
+.card-back.type-wildcard-extra {
+  background: repeating-linear-gradient(45deg, var(--wildcard-extra), var(--wildcard-extra) 10px, #f7d774 10px, #f7d774 20px);
+  color: #3a2c00;
+}
+.card-back.type-wildcard-lose {
+  background: repeating-linear-gradient(45deg, var(--wildcard-lose), var(--wildcard-lose) 10px, #f06a5c 10px, #f06a5c 20px);
+}
+
+.card.pronoun-card .card-back { font-size: 1.3rem; font-weight: 700; }
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  padding: 1.5rem 1rem;
+}
+
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
+}

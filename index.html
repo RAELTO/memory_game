@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronoun Memory Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧠 Pronoun Memory Game</h1>
+    <p class="subtitle">Language Point — Nouns and Pronouns</p>
+  </header>
+
+  <main>
+    <section class="panel rules-panel">
+      <h2>📜 Rules / Reglas</h2>
+      <ol>
+        <li>Flip two cards per turn. <em>Voltea dos cartas por turno.</em></li>
+        <li>If the sentence card and the pronoun card match, the player keeps the pair. <em>Si la oración y el pronombre coinciden, el jugador se queda con el par.</em></li>
+        <li>If they do not match, both cards flip back face-down. <em>Si no coinciden, ambas cartas se voltean boca abajo de nuevo.</em></li>
+        <li>The winner is the player with the most pairs at the end. <em>Gana quien tenga más pares al final.</em></li>
+      </ol>
+      <p class="wildcard-note">
+        🌟 <strong>Extra Turn</strong> — Flip again! / ¡Vuelve a jugar!<br>
+        ⚠️ <strong>Lose a Pair</strong> — Return one of your pairs. / Devuelve uno de tus pares.
+      </p>
+    </section>
+
+    <section class="panel examples-panel">
+      <h2>💡 Examples / Ejemplos</h2>
+      <ul>
+        <li><strong>"This is her bag."</strong> → <em>her</em> indicates possession (possessive adjective).</li>
+        <li><strong>"I like him."</strong> → <em>him</em> is an object pronoun.</li>
+        <li><strong>"That is mine."</strong> → <em>mine</em> replaces the object and shows possession (possessive pronoun).</li>
+      </ul>
+    </section>
+
+    <section class="panel scoreboard">
+      <div class="players">
+        <div id="player1" class="player active">
+          <span class="player-name">Player 1</span>
+          <span id="score1" class="score">0</span> pairs
+        </div>
+        <div id="player2" class="player">
+          <span class="player-name">Player 2</span>
+          <span id="score2" class="score">0</span> pairs
+        </div>
+      </div>
+      <div id="status" class="status"></div>
+      <button id="restart-btn">🔄 Restart</button>
+    </section>
+
+    <section id="game-board" class="game-board" aria-label="Memory game board"></section>
+  </main>
+
+  <footer>
+    <p>See – Judge – Act &middot; Teacher: Judith Carolina Gómez Patiño</p>
+    <p>Made by Ramón Elías Toro</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
